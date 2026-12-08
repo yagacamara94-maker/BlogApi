@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(ArticleNotFoundException.class)
-    public ProblemDetail handleArticleNotFoundExcpetion(ArticleNotFoundException ex){
+    public ProblemDetail handleArticleNotFoundException(ArticleNotFoundException ex){
 
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
         problemDetail.setTitle("Article not found");

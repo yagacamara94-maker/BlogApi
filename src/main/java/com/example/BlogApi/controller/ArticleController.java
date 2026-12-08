@@ -7,7 +7,6 @@ import com.example.BlogApi.model.Article;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tools.jackson.databind.deser.CreatorProperty;
 
 import java.util.List;
 

@@ -19,20 +19,14 @@ public class Article {
     @GeneratedValue(strategy = GenerationType.AUTO)
     Long id;
 
-    @NotBlank(message = "The author cannot be empty")
-    @Size(min = 10,message = "The author cannot have less than 10 characters")
+
     private String author;
 
-    @NotBlank(message = "The title cannot be empty")
-    @Size(min = 10,message = "The title cannot have less than 10 characters")
     private String title;
 
-    @NotBlank(message = "The article cannot be empty")
-    @Size(min = 10,message = "The article cannot have less than 10 characters")
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
-    @DateTimeFormat(pattern = "dd-MM-yyyy")
-    @JsonFormat(pattern = "dd/MM/yyyy")
     @CreatedDate
     @Column(updatable = false)
     private Date createdDate;
