@@ -7,6 +7,7 @@ import com.example.BlogApi.service.ArticleService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,9 +26,12 @@ public class ArticleController {
 
     @GetMapping
     List<ArticleResponseDTO> list(@RequestParam(defaultValue = "0") int page,
-                                  @RequestParam(defaultValue = "10") int size){
+                                  @RequestParam(defaultValue = "10") int size,
+                                  @RequestParam(defaultValue = "createdDate") String sortBy,
+                                  @RequestParam(defaultValue = "false") boolean ascending){
 
-        Pageable pageable = PageRequest.of(page, size);
+        Sort sort = ascending ? Sort.by(sortBy).ascending() : Sort.by(sortBy).descending();
+        Pageable pageable = PageRequest.of(page, size, sort);
         return service.list(pageable);
     }
 
