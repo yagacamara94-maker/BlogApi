@@ -1,4 +1,4 @@
-package com.example.BlogApi.util;
+package com.example.BlogApi.exception.util;
 
 import com.example.BlogApi.exception.ArticleNotFoundException;
 import org.springframework.http.HttpStatus;

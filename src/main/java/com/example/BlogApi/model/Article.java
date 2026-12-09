@@ -1,15 +1,12 @@
 package com.example.BlogApi.model;
 
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-import org.springframework.format.annotation.DateTimeFormat;
 
-import java.util.Date;
+import java.time.Instant;
 
 @Entity
 @EntityListeners(AuditingEntityListener.class)
@@ -29,9 +26,12 @@ public class Article {
 
     @CreatedDate
     @Column(updatable = false)
-    private Date createdDate;
+    private Instant createdDate;
 
-    Article(){}
+    @LastModifiedDate
+    private Instant updatedDate;
+
+    public Article(){}
 
     public Article(String author, String title, String content){
         this.author = author;
@@ -41,7 +41,10 @@ public class Article {
 
     public Long getId(){return this.id;}
 
-    public Date getCreatedDate(){return this.createdDate;}
+    public Instant getCreatedDate(){return this.createdDate;}
+
+    public Instant getUpdatedDate(){return this.updatedDate;}
+    public void setUpdatedDate(Instant updatedDate){this.updatedDate = updatedDate;}
 
     public  String getAuthor(){return  this.author;}
     public void setAuthor(String author){this.author = author;}
