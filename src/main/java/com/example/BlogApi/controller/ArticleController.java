@@ -4,11 +4,11 @@ package com.example.BlogApi.controller;
 import com.example.BlogApi.DTO.ArticleRequestDTO;
 import com.example.BlogApi.DTO.ArticleResponseDTO;
 import com.example.BlogApi.service.ArticleService;
-import com.example.BlogApi.model.Article;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.HttpMessageConverters;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -24,20 +24,22 @@ public class ArticleController {
     public ArticleController(ArticleService service) {this.service = service;}
 
     @GetMapping
-    List<ArticleResponseDTO> list(){
-        return service.list();
+    List<ArticleResponseDTO> list(@RequestParam(defaultValue = "0") int page,
+                                  @RequestParam(defaultValue = "10") int size){
+
+        Pageable pageable = PageRequest.of(page, size);
+        return service.list(pageable);
     }
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
     ResponseEntity create(@RequestBody @Valid ArticleRequestDTO request){
-        ArticleResponseDTO body = service.create(request);
+        ArticleResponseDTO response = service.create(request);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                                                   .path("/{id}")
-                                                  .buildAndExpand(body.id())
+                                                  .buildAndExpand(response.id())
                                                   .toUri();
 
-        return ResponseEntity.created(location).build();
+        return ResponseEntity.created(location).body(response);
     }
 
     @PutMapping("/{id}")

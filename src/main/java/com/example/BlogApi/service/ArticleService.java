@@ -6,9 +6,12 @@ import com.example.BlogApi.DTO.util.ArticleDTOMapper;
 import com.example.BlogApi.exception.ArticleNotFoundException;
 import com.example.BlogApi.model.Article;
 import com.example.BlogApi.repository.ArticleRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class ArticleService {
@@ -27,8 +30,8 @@ public class ArticleService {
         return mapper.toDTOResponse(article);
     }
 
-    public List<ArticleResponseDTO> list(){
-        return mapper.toDTOResponseList(repository.findAll());
+    public List<ArticleResponseDTO> list(Pageable pageable){
+        return repository.findAll(pageable).stream().map(mapper::toDTOResponse).collect(Collectors.toList());
     }
 
     public ArticleResponseDTO retrieve(Long id){

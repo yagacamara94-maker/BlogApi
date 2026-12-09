@@ -4,9 +4,6 @@ import com.example.BlogApi.DTO.ArticleResponseDTO;
 import com.example.BlogApi.model.Article;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-import java.util.stream.Collectors;
-
 @Component
 public class ArticleDTOMapper {
 
@@ -20,15 +17,6 @@ public class ArticleDTOMapper {
                 article.getUpdatedDate());
 
         return response;
-    }
-    public List<ArticleResponseDTO> toDTOResponseList(List<Article> articleList){
-
-        List<ArticleResponseDTO> list = articleList
-                                        .stream()
-                                        .map(this::toDTOResponse)
-                                        .collect(Collectors.toList());
-
-        return list;
     }
 }
 
