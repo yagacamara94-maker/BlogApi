@@ -1,6 +1,6 @@
-package com.example.BlogApi.exception.util;
+package com.example.blogapi.exception.util;
 
-import com.example.BlogApi.exception.ArticleNotFoundException;
+import com.example.blogapi.exception.ArticleNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.validation.FieldError;

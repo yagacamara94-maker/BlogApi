@@ -1,7 +1,7 @@
-package com.example.BlogApi.DTO.util;
+package com.example.blogapi.dto.util;
 
-import com.example.BlogApi.DTO.ArticleResponseDTO;
-import com.example.BlogApi.model.Article;
+import com.example.blogapi.dto.ArticleResponseDTO;
+import com.example.blogapi.model.Article;
 import org.springframework.stereotype.Component;
 
 @Component

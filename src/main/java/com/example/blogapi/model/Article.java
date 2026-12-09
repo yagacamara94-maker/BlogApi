@@ -1,4 +1,4 @@
-package com.example.BlogApi.model;
+package com.example.blogapi.model;
 
 
 import jakarta.persistence.*;

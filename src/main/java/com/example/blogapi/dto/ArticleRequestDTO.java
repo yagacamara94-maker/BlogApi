@@ -1,4 +1,4 @@
-package com.example.BlogApi.DTO;
+package com.example.blogapi.dto;
 
 import jakarta.validation.constraints.Size;
 

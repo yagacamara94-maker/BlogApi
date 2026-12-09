@@ -1,6 +1,6 @@
-package com.example.BlogApi.repository;
+package com.example.blogapi.repository;
 
-import com.example.BlogApi.model.Article;
+import com.example.blogapi.model.Article;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 

@@ -1,12 +1,11 @@
-package com.example.BlogApi.service;
+package com.example.blogapi.service;
 
-import com.example.BlogApi.DTO.ArticleRequestDTO;
-import com.example.BlogApi.DTO.ArticleResponseDTO;
-import com.example.BlogApi.DTO.util.ArticleDTOMapper;
-import com.example.BlogApi.exception.ArticleNotFoundException;
-import com.example.BlogApi.model.Article;
-import com.example.BlogApi.repository.ArticleRepository;
-import org.springframework.data.domain.Page;
+import com.example.blogapi.dto.ArticleRequestDTO;
+import com.example.blogapi.dto.ArticleResponseDTO;
+import com.example.blogapi.dto.util.ArticleDTOMapper;
+import com.example.blogapi.exception.ArticleNotFoundException;
+import com.example.blogapi.model.Article;
+import com.example.blogapi.repository.ArticleRepository;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 

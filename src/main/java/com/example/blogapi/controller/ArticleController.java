@@ -1,9 +1,9 @@
-package com.example.BlogApi.controller;
+package com.example.blogapi.controller;
 
 
-import com.example.BlogApi.DTO.ArticleRequestDTO;
-import com.example.BlogApi.DTO.ArticleResponseDTO;
-import com.example.BlogApi.service.ArticleService;
+import com.example.blogapi.dto.ArticleRequestDTO;
+import com.example.blogapi.dto.ArticleResponseDTO;
+import com.example.blogapi.service.ArticleService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
